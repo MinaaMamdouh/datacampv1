@@ -1,0 +1,345 @@
+// DataCamp cohort dashboard schema.
+//
+// Local development uses SQLite (prisma/dev.db). To move to Postgres later:
+// change `provider` to "postgresql" and point DATABASE_URL at the Postgres
+// connection string, then run `npx prisma db push`. Status/role fields are
+// plain strings (no enums) so the same schema works on both.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  // "PARTICIPANT" | "MODERATOR" | "ADMIN"
+  // A moderator reviews certificates, contributions and posts. They never see
+  // emails, join requests, settings or the CSV exports; those checks live in
+  // the routes, not in the buttons.
+  role         String   @default("PARTICIPANT")
+  // "PENDING" | "APPROVED" | "BLOCKED"
+  status       String   @default("PENDING")
+  // "M" | "F" - picks which Zono voice line plays
+  gender       String   @default("M")
+  // "dark" | "light" - the theme this person picked; it follows them to any
+  // device, while a visitor who is not signed in keeps it in a cookie only.
+  theme        String   @default("dark")
+  linkedinUrl  String?
+  linkedinSlug String?
+  // Where they study. `university` is one name from the fixed list in
+  // src/lib/universities.ts, or "أخرى" when they picked other, in which case
+  // universityOther holds what they typed. Keeping the typed text out of
+  // `university` is what keeps the counts clean.
+  university      String?
+  universityOther String?
+  major           String?
+  // The TechZone ID card: a stable, human-readable membership number and the
+  // token behind the card's QR. Both are assigned the first time a card is
+  // opened, and the token is the only thing the public verification page takes.
+  memberNo     String?  @unique
+  verifyToken  String?  @unique
+  createdAt    DateTime @default(now())
+
+  sessions     Session[]
+  certificates Certificate[]
+  posts        Post[]
+  helpEntries  HelpEntry[]
+  resets       PasswordReset[]
+  referralCode ReferralCode?
+  contributions Contribution[]
+  feedback     Feedback[]
+  referredBy   Referral?    @relation("Referred")
+  referralsMade Referral[]  @relation("Referrer")
+}
+
+// One thing a student shared under "ساعد غيرك": a piece of text, a video or a
+// link, with a description. It waits for an admin review, and only an approved
+// one is shown to the cohort. Points are written once, at approval.
+model Contribution {
+  id          String   @id @default(cuid())
+  userId      String
+  // "TEXT" | "VIDEO" | "LINK"
+  kind        String
+  title       String
+  description String
+  // The body for TEXT, the URL for VIDEO and LINK
+  content     String
+  // Optional: shown as the contributor's name. Empty shows "مساهم" instead, so
+  // nobody has to put their real name on it.
+  displayName String?
+  // "PENDING" | "APPROVED" | "REJECTED"
+  status      String   @default("PENDING")
+  // Why it was rejected, worded so the student can read it
+  reviewNote  String?
+  // Awarded once on approval; 0 before that and after a rejection
+  points      Int      @default(0)
+  reviewedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+}
+
+// A "Join" request from a visitor. Nothing is created on the participant side
+// until an admin approves: approving either creates the account from these
+// details or unlocks an existing account with the same email.
+model JoinRequest {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  linkedinUrl  String
+  linkedinSlug String
+  trackId      String?
+  trackName    String?
+  // "M" | "F" - kept so Zono speaks in the right voice from day one
+  gender       String?
+  // "JUNIOR" | "MID" | "SENIOR"
+  level        String?
+  // "INTERNSHIP" | "FULL_TIME" | "PART_TIME"
+  goal         String?
+  // JSON array of skill names picked from the Data & AI list
+  skills       String?
+  // Same two fields as User: a name from the fixed list, or "أخرى" plus the
+  // typed name, and the major as free text.
+  university      String?
+  universityOther String?
+  major           String?
+  note         String?
+  // "PENDING" | "APPROVED" | "REJECTED"
+  status       String    @default("PENDING")
+  adminNote    String?
+  userId       String?   @unique
+  createdAt    DateTime  @default(now())
+  reviewedAt   DateTime?
+  // The referral code this person arrived with, kept through review
+  referralCode  String?
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// A DataCamp track. Seeded from the roadmap (prisma/seed-data/courses.json)
+// and editable from the admin area, so the real track list can change without
+// a code change.
+model Track {
+  id            String   @id @default(cuid())
+  code          String?  @unique
+  slug          String   @unique
+  name          String
+  field         String?
+  // "career" | "skill"
+  kind          String?
+  hours         String?
+  descriptionAr String?
+  descriptionEn String?
+  url           String?
+  // JSON array of tag strings, e.g. ["cert"]
+  tags          String?
+  sortOrder     Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  courses      Course[]
+  certificates Certificate[]
+}
+
+model Course {
+  id            String  @id @default(cuid())
+  trackId       String
+  name          String
+  descriptionAr String?
+  descriptionEn String?
+  url           String?
+  sortOrder     Int     @default(0)
+
+  track        Track         @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  certificates Certificate[]
+
+  @@unique([trackId, name])
+  @@index([trackId])
+}
+
+model PasswordReset {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Certificate {
+  id         String   @id @default(cuid())
+  userId     String
+  trackId    String?
+  courseId   String?
+  title      String
+  issuedAt   DateTime
+  fileName   String
+  storedName String
+  mimeType   String
+  sizeBytes  Int
+  points     Int      @default(0)
+  // "DATACAMP" (uploaded by the student) | "TECHZONE" (issued by us)
+  source     String   @default("DATACAMP")
+  // "COURSE" | "WEEKLY_TOP" | "TRACK_COMPLETE"
+  kind       String   @default("COURSE")
+  // Code printed on the certificate, or the code we issue ourselves
+  code       String?
+  // "VERIFIED" | "PENDING" | "REJECTED" - only VERIFIED counts toward progress
+  verification String @default("PENDING")
+  reviewNote String?
+  verifiedAt DateTime?
+  // For weekly recognition certificates: the Monday of that week
+  weekStart  DateTime?
+  awardedFor String?
+  // When the admin released a TechZone recognition certificate to the student
+  releasedAt DateTime?
+  createdAt  DateTime @default(now())
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track  Track?  @relation(fields: [trackId], references: [id], onDelete: SetNull)
+  course Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([trackId])
+  @@index([courseId])
+  // A weekly top-performer award exists once per person per week, and a track
+  // completion once per person per track.
+  @@unique([userId, kind, weekStart])
+}
+
+// A completion post is a LinkedIn post link, not typed text.
+model Post {
+  id           String   @id @default(cuid())
+  userId       String
+  url          String
+  slug         String?
+  needsReview  Boolean  @default(false)
+  // "SLUG_MISMATCH" | "SLUG_UNVERIFIABLE" | null
+  reviewReason String?
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model HelpEntry {
+  id          String   @id @default(cuid())
+  userId      String
+  helpedName  String?
+  description String
+  points      Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Admin-editable knobs: certificatePoints, helpPoints, certificatesGoal.
+model Setting {
+  key   String @id
+  value String
+}
+
+// A referral code belongs to one person, or to one community / ambassador.
+model ReferralCode {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  // "USER" | "COMMUNITY" | "AMBASSADOR"
+  ownerType   String
+  userId      String?  @unique
+  communityId String?  @unique
+  createdAt   DateTime @default(now())
+
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  community Community? @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  referrals Referral[]
+}
+
+// A community or an ambassador. Same counters as a person, on the community side.
+model Community {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  // "COMMUNITY" | "AMBASSADOR"
+  kind      String   @default("COMMUNITY")
+  contact   String?
+  createdAt DateTime @default(now())
+
+  code      ReferralCode?
+  referrals Referral[]
+}
+
+// One row per signup that came through a code. Never recomputed: the source
+// type, the code and the date are stored as they were at signup.
+model Referral {
+  id             String   @id @default(cuid())
+  code           String
+  codeId         String
+  // "USER" | "COMMUNITY" | "AMBASSADOR"
+  sourceType     String
+  referrerUserId String?
+  communityId    String?
+  referredUserId String   @unique
+  createdAt      DateTime @default(now())
+  // Set once, when the referred person's first course certificate is verified.
+  awardedAt          DateTime?
+  awardedPoints      Int       @default(0)
+  firstCertificateId String?
+
+  codeRef    ReferralCode @relation(fields: [codeId], references: [id], onDelete: Cascade)
+  referrer   User?        @relation("Referrer", fields: [referrerUserId], references: [id], onDelete: SetNull)
+  referred   User         @relation("Referred", fields: [referredUserId], references: [id], onDelete: Cascade)
+  community  Community?   @relation(fields: [communityId], references: [id], onDelete: SetNull)
+}
+
+// What a participant thinks of the cohort, in their own words, with the three
+// questions they answer before sending it. Nothing is ever published by
+// default: `useWhere` starts at ADMIN_ONLY, and a row with consentUse = false
+// is for the admin to read only - the admin screen refuses to publish it, and
+// the check is in the action, not just in the button.
+model Feedback {
+  id          String   @id @default(cuid())
+  userId      String
+  body        String
+  // Did they agree to the text being used at all?
+  consentUse  Boolean  @default(false)
+  // "NAME" | "ANONYMOUS"
+  attribution String   @default("ANONYMOUS")
+  // "ADMIN_ONLY" | "LANDING" | "SOCIAL"
+  useWhere    String   @default("ADMIN_ONLY")
+  // Set by an admin, and only when consentUse is true and useWhere is not
+  // ADMIN_ONLY. It records the decision; the text itself is published by hand.
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+}

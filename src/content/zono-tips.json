@@ -1,0 +1,202 @@
+[
+  {
+    "group": "CV",
+    "title_en": "Write what changed, not what you were responsible for",
+    "title_ar": "اكتب اللي اتغيّر، مش اللي كنت مسؤول عنه",
+    "body_en": "Most CVs read like a job description: \"responsible for social media\". For every line, ask what actually changed because of you, and lead with that: what you built, what improved, who used it. If you were the one who reorganised your club's event check-in and cut the queue, say so, with the number if you have one.",
+    "body_ar": "أغلب الـCVs بتتكتب زي وصف وظيفة: «مسؤول عن السوشيال ميديا». في كل سطر اسأل نفسك: إيه اللي اتغيّر فعلاً بسببك؟ وابدأ بالإجابة: حاجة بنيتها، حاجة اتحسّنت، ناس استفادت. لو إنت اللي ظبّطت تسجيل الحضور في إيفنت الكلية وقلّلت الزحمة، اكتب ده، وحط الرقم لو عندك.",
+    "source_name": "Alison Green, Ask a Manager - \"The #1 question your resume should answer\"",
+    "source_url": "https://www.askamanager.org/2009/06/1-question-your-resume-should-answer.html",
+    "source_credibility": "Alison Green has run the workplace-advice site Ask a Manager since 2007, has read thousands of resumes as a hiring manager and consultant, and wrote the book \"Ask a Manager\"."
+  },
+  {
+    "group": "CV",
+    "title_en": "Action plus result, and name the real tools",
+    "title_ar": "فعل + نتيجة، وسمّي الأدوات بالاسم",
+    "body_en": "Start each line with a strong verb and close it with the outcome, even a small one: \"grew the page from 200 to 1,400 followers in three months\" beats \"handled social media\". Drop \"communication\" and \"teamwork\" on their own and name what an employer would actually search for, like Excel pivot tables, SQL, Power BI, or Arabic-to-English translation.",
+    "body_ar": "ابدأ كل سطر بفعل قوي واقفله بالنتيجة، حتى لو صغيرة: «زوّدت متابعين الصفحة من 200 لـ1400 في تلات شهور» أقوى من «مسؤول عن السوشيال ميديا». وشيل «communication» و«teamwork» لوحدهم، واكتب اللي الشركة فعلاً بتدوّر عليه زي Excel Pivot Tables أو SQL أو Power BI أو ترجمة من العربي للإنجليزي.",
+    "source_name": "WUZZUF Careers - \"Build a Job-Winning CV in Minutes\"",
+    "source_url": "https://wuzzuf.net/careers/build-a-job-winning-cv-in-minutes-tips-and-the-ai-tool-that-writes-it-for-you/",
+    "source_credibility": "WUZZUF is one of Egypt's leading job platforms, run by BasharSoft since 2009, so its advice reflects what Egyptian employers see in real applications. Published by WUZZUF's own team; no individual author is named."
+  },
+  {
+    "group": "CV",
+    "title_en": "Little experience? Lead with skills, not job titles",
+    "title_ar": "خبرتك قليلة؟ ابدأ بالمهارات مش بمسمّيات الوظائف",
+    "body_en": "If your jobs have nothing to do with the role you want, the AUC Career Center suggests a functional, skills-based CV: group your skills under headings and put your strongest evidence under each, then list jobs briefly at the end. It is also the format that works when your best work came from volunteering or student activities.",
+    "body_ar": "لو شغلك مالوش علاقة بالوظيفة اللي عايزها، مركز التوظيف في الجامعة الأمريكية بالقاهرة بيقترح CV مبني على المهارات: جمّع مهاراتك تحت عناوين، وحط أقوى دليل تحت كل عنوان، وسيب الوظائف في الآخر بشكل مختصر. الفورمات ده أنسب كمان لو أحسن شغل عملته كان تطوّع أو أنشطة طلابية.",
+    "source_name": "The American University in Cairo, Career Center - \"Resume Writing\"",
+    "source_url": "https://careercenter.aucegypt.edu/students/career-readiness/resume-writing",
+    "source_credibility": "The career center of the American University in Cairo, which advises students and graduates applying to Egyptian and regional employers and publishes resume formats and samples."
+  },
+  {
+    "group": "CV",
+    "title_en": "One page, plain layout, twenty seconds",
+    "title_ar": "صفحة واحدة، شكل بسيط، وعشرين ثانية",
+    "body_en": "Hiring managers spend about 20 seconds on the first scan, so keep a student CV to one page and skip the coloured headers and columns. The traditional reverse-chronological layout with clear section titles is what makes that scan easy; let the content stand out, not the design.",
+    "body_ar": "الـHR بياخد حوالي 20 ثانية في أول قراءة، فخلي الـCV بتاعك كطالب صفحة واحدة، وبلاش هيدرات ملوّنة وأعمدة. الترتيب التقليدي من الأحدث للأقدم بعناوين واضحة هو اللي بيخلي القراءة سهلة: خلي المحتوى هو اللي يلفت النظر، مش الديزاين.",
+    "source_name": "Alison Green, Ask a Manager - \"A pain-free guide to writing a resume\"",
+    "source_url": "https://www.askamanager.org/2023/08/a-pain-free-guide-to-writing-a-resume.html",
+    "source_credibility": "Alison Green, who has run Ask a Manager since 2007 and has reviewed thousands of resumes, writing in her step-by-step resume guide."
+  },
+  {
+    "group": "CV",
+    "title_en": "Get it read by a person before you send it",
+    "title_ar": "خلّي حد يقراه قبل ما تبعت",
+    "body_en": "MIT's career advisers tell students to bring the draft to a career adviser or to someone working in the field, and to keep relevant high-school and coursework experience when that is all they have. A 15-minute review catches the vague lines you cannot see yourself.",
+    "body_ar": "مستشاري المسار المهني في MIT بينصحوا الطلبة يجيبوا المسودة لمستشار مهني أو لحد شغال في المجال، ويحطوا خبرة المدرسة ومشاريع الكورسات لو دي كل اللي عندهم. ربع ساعة مراجعة بتكشف السطور المبهمة اللي إنت نفسك مش شايفها.",
+    "source_name": "MIT Career Advising & Professional Development - \"Career toolkit: Crafting an effective resume\"",
+    "source_url": "https://capd.mit.edu/resources/career-toolkit-crafting-an-effective-resume/",
+    "source_credibility": "MIT's own career advising office, in a toolkit written and presented by its career advisers for students and postdocs."
+  },
+  {
+    "group": "LinkedIn",
+    "title_en": "Your headline is a search result, not a job title",
+    "title_ar": "الهيدلاين نتيجة بحث، مش مسمّى وظيفة",
+    "body_en": "The default \"Student at X University\" tells a recruiter nothing they can use, and the headline is the one line that survives a recruiter's search view. Write it as [what you do] | [the impact you produce] | [what you are targeting], and steal the wording from five job ads you would genuinely apply to.",
+    "body_ar": "«طالب في جامعة كذا» مش بيقول للـrecruiter حاجة يستفيد منها، والهيدلاين هو السطر الوحيد اللي بيفضل ظاهر في نتايج البحث. اكتبه بالشكل ده: [اللي بتعمله] | [الأثر اللي بتعمله] | [إنت بتدوّر على إيه]، وخد الصياغة من خمس إعلانات وظائف إنت فعلاً نفسك تقدم عليها.",
+    "source_name": "Bridget Batson - \"LinkedIn Headline Strategy to Get Noticed by Hiring Managers\"",
+    "source_url": "https://bridgetbatson.com/linkedin-headline-strategy/",
+    "source_credibility": "Bridget Batson is a certified resume writer and LinkedIn profile strategist (CMRW, CERM, CPRW) who rewrites profiles for job seekers, and writes from client cases."
+  },
+  {
+    "group": "LinkedIn",
+    "title_en": "Treat the Experience section like a second CV",
+    "title_ar": "اعتبرها نسخة تانية من الـCV",
+    "body_en": "In a survey of 100 recruiters and hiring professionals, most wanted more detail, not less: role, company, a sentence on what the company does if it is small, and bullets that lead with the measurable result. The profile is often the recruiter's only source, so a bare list of titles gets skipped.",
+    "body_ar": "في استطلاع شمل 100 من مسؤولي التوظيف، الأغلبية عايزة تفاصيل أكتر مش أقل: الوظيفة والشركة، سطر عن الشركة لو صغيرة، ونقط بتبدأ بالنتيجة القابلة للقياس. البروفايل كتير بيكون المصدر الوحيد للـrecruiter، فقائمة مسمّيات بس بتتعدّى.",
+    "source_name": "Joseph Liu, Forbes - \"How To Craft A LinkedIn Profile That Recruiters Love, According To 100 Hiring Professionals\"",
+    "source_url": "https://www.forbes.com/sites/josephliu/2023/05/22/the-ultimate-guide-to-crafting-a-linkedin-profile-that-recruiters-love-advice-from-100-hiring-professionals/",
+    "source_credibility": "Joseph Liu is a career-change coach and personal-branding speaker who writes for Forbes; this guide is built from interviews with 100 named recruiters and hiring managers."
+  },
+  {
+    "group": "LinkedIn",
+    "title_en": "As a student, fill the page with courses, projects and samples",
+    "title_ar": "كطالب، املأ البروفايل بالكورسات والمشاريع",
+    "body_en": "LinkedIn's own student guidance: add a photo, then your courses, honours, student organisations, part-time jobs and volunteering, and upload writing or design samples. Add the skills you want to be known for too, so the people you work with can endorse them.",
+    "body_ar": "نصيحة لينكدإن نفسها للطلبة: حط صورتك، وبعدها الكورسات والتكريمات والأنشطة الطلابية والشغل البارت تايم والتطوّع، وارفع نماذج كتابة أو تصميم. وضيف كمان المهارات اللي عايز تتعرف بيها عشان اللي بيشتغلوا معاك يعملوا لها endorse.",
+    "source_name": "Catherine Fisher, LinkedIn - \"Student Job Seekers: Tips to Building the Perfect LinkedIn Profile\"",
+    "source_url": "https://www.linkedin.com/blog/member/product/student-job-seekers-tips-to-building-the-perfect-linkedin-profile",
+    "source_credibility": "Published on LinkedIn's own member blog by Catherine Fisher, with LinkedIn's platform data on how profiles are viewed by recruiters."
+  },
+  {
+    "group": "LinkedIn",
+    "title_en": "Two paragraphs in About, and end with an invitation",
+    "title_ar": "فقرتين في الأباوت، وآخر سطر دعوة",
+    "body_en": "Keep About to two short paragraphs: what you work on and what you are good at, one human detail, then a clear line about what you want next and how to reach you. Recruiters read it for personality, but they close the page on a wall of text.",
+    "body_ar": "خلي «About» فقرتين قصيرين: إيه اللي بتشتغل عليه وإنت شاطر فيه، وتفصيلة إنسانية واحدة، وبعدها سطر واضح عن اللي جاي وعن إزاي حد يوصلك. مسؤولو التوظيف بيدوّروا فيه على الشخصية، بس بيقفلوا الصفحة لو لقوا حيطة كلام.",
+    "source_name": "Joseph Liu, Forbes - \"How To Craft A LinkedIn Profile That Recruiters Love, According To 100 Hiring Professionals\"",
+    "source_url": "https://www.forbes.com/sites/josephliu/2023/05/22/the-ultimate-guide-to-crafting-a-linkedin-profile-that-recruiters-love-advice-from-100-hiring-professionals/",
+    "source_credibility": "Joseph Liu, career-change coach and Forbes contributor, reporting what 100 recruiters and hiring managers said about reading profiles."
+  },
+  {
+    "group": "LinkedIn",
+    "title_en": "Ask people for advice, not for a job",
+    "title_ar": "اطلب نصيحة، مش وظيفة",
+    "body_en": "Find alumni and people doing the job you want, then send a short message: what you study, what you want to understand, and a request for 20 to 30 minutes. Come with questions, take notes, and send a thank-you within two or three days; that is how a stranger becomes a contact who remembers you.",
+    "body_ar": "دوّر على خريجين وناس شغالين في الوظيفة اللي عايزها، وابعت رسالة قصيرة: بتدرس إيه، عايز تفهم إيه، وبتطلب 20 لـ30 دقيقة. ادخل بأسئلة، خد نوتس، وابعت شكر خلال يومين أو تلاتة: كده حد غريب يبقى شخص فاكرك.",
+    "source_name": "University of Texas at Austin, Career Services - \"Career Conversations Guide\"",
+    "source_url": "https://careerservices.cns.utexas.edu/resources/networking/career-conversations-guide",
+    "source_credibility": "UT Austin Career Services runs career-conversation training for its students and publishes the outreach scripts and follow-up steps they teach."
+  },
+  {
+    "group": "Interview",
+    "title_en": "Build a bank of STAR stories before the interview",
+    "title_ar": "جهّز بنك قصص STAR قبل الإنترفيو",
+    "body_en": "Take eight or nine things you actually did, from projects, courses or part-time work, and write each one as Situation, Task, Action, Result. AWS recruiters say the commonest failure is rambling, so keep each story tight enough that the interviewer has to ask follow-up questions.",
+    "body_ar": "خد تمانية أو تسع حاجات عملتها فعلاً، من مشاريع أو كورسات أو شغل بارت تايم، واكتب كل واحدة Situation وTask وAction وResult. الـrecruiters في AWS بيقولوا إن أشهر غلطة هي الرغي، فخلي القصة مضبوطة لدرجة إن المحاور هو اللي يسأل أسئلة إضافية.",
+    "source_name": "AWS Careers - \"10 ways to excel in your AWS in-person interview\"",
+    "source_url": "https://aws.amazon.com/careers/life-at-aws-recruiters-share-10-ways-to-excel-in-your-aws-in-person-interview/",
+    "source_credibility": "Advice from named senior technical recruiters at AWS, published on Amazon's own careers site, where behavioural interviews are scored against the company's Leadership Principles."
+  },
+  {
+    "group": "Interview",
+    "title_en": "One minute, professional, rehearsed out loud",
+    "title_ar": "دقيقة واحدة، بروفيشينال، ومتكررة بصوت عالي",
+    "body_en": "\"Tell me about yourself\" means a short professional overview, not your life story: where you are, what you are good at, what you want next. Prepare about a minute of it and say it out loud a few times, because it runs longer than you think and winging it is how people start rambling.",
+    "body_ar": "«Tell me about yourself» معناها نظرة مهنية قصيرة، مش تاريخ حياتك: إنت فين، شاطر في إيه، وعايز إيه بعد كده. حضّر حوالي دقيقة وكرّرها بصوت عالي كذا مرة، لأنها بتاخد وقت أطول مما تتخيل، والارتجال هو اللي بيخلي الناس ترغي.",
+    "source_name": "Alison Green, Ask a Manager - \"How to answer 'tell me about yourself' in a job interview\"",
+    "source_url": "https://www.askamanager.org/2019/06/how-to-answer-tell-me-about-yourself-in-a-job-interview-2.html",
+    "source_credibility": "Alison Green has answered hiring and workplace questions on Ask a Manager for 15 years and is the author of \"Ask a Manager\"."
+  },
+  {
+    "group": "Interview",
+    "title_en": "Practice out loud, ideally in a mock interview",
+    "title_ar": "اتمرّن بصوت عالي، والأحسن mock interview",
+    "body_en": "Answering sample questions in your head does not count. Answer them out loud alone or with a friend, then book a mock interview at your university career centre and ask for blunt feedback on structure and pace; that is the step most students skip.",
+    "body_ar": "الرد في دماغك مش تمرين. رد بصوت عالي لوحدك أو مع صاحبك، وبعدها احجز mock interview في مركز التوظيف في جامعتك واطلب فيدباك صريح عن الترتيب والإيقاع. دي الخطوة اللي أغلب الطلبة بيعدّوها.",
+    "source_name": "MIT Career Advising & Professional Development - \"Preparing for Your Next Interview: 3 Tips for Success\"",
+    "source_url": "https://capd.mit.edu/resources/preparing-for-your-next-interview-3-tips-for-success/",
+    "source_credibility": "MIT's career advising office, which runs behavioural mock interviews with advisers and gives students structured feedback."
+  },
+  {
+    "group": "Interview",
+    "title_en": "Prepare questions to ask, and close with a thank-you",
+    "title_ar": "حضّر أسئلة تسألها، واقفل بشكر",
+    "body_en": "The interview goes two ways: prepare a few questions about the team, the work and how success is measured, based on what you found out about the employer, because the questions you ask are judged too. Then send a short thank-you email the same day, one of the basics students most often skip.",
+    "body_ar": "الإنترفيو طريقه الاتنين: حضّر كام سؤال عن الفريق والشغل وإزاي بيقيسوا النجاح، بناءً على اللي عرفته عن الشركة، لأن أسئلتك هي كمان بتتحسب. وبعدها ابعت إيميل شكر قصير في نفس اليوم، وده من الأساسيات اللي الطلبة بتسيبها.",
+    "source_name": "The American University in Cairo, Career Center - \"Interviewing Preparation\"",
+    "source_url": "https://careercenter.aucegypt.edu/students/career-readiness/interviewing-preparation",
+    "source_credibility": "The career center of the American University in Cairo, which prepares students for interviews with Egyptian and regional employers and publishes its do's and don'ts."
+  },
+  {
+    "group": "Interview",
+    "title_en": "Know the questions that keep coming back",
+    "title_ar": "اعرف الأسئلة اللي بتتكرر",
+    "body_en": "Read the behavioural questions that repeat across big tech companies, then map your own projects, coursework and part-time jobs onto them. Ten rehearsed stories cover most of the list, and you stop being surprised in the room.",
+    "body_ar": "اقرا الأسئلة السلوكية اللي بتتكرر في شركات التك الكبيرة، واربط عليها مشاريعك وكورساتك وشغلك البارت تايم. عشر قصص محضّرة بتغطي أغلب القائمة، وبتبطل تتفاجئ في المقابلة.",
+    "source_name": "Yangshun Tay, Tech Interview Handbook - \"The 30 most common Software Engineer behavioral interview questions\"",
+    "source_url": "https://www.techinterviewhandbook.org/behavioral-interview-questions/",
+    "source_credibility": "Yangshun Tay is an ex-Meta staff engineer, author of the Tech Interview Handbook and Blind 75, and compiles the list from questions reported in real interviews at top tech companies."
+  },
+  {
+    "group": "Progress & Certificates",
+    "title_en": "A certificate is a filter, a portfolio is proof",
+    "title_ar": "الشهادة فلتر، والبورتفوليو دليل",
+    "body_en": "A hiring manager with more than 20 years in data says certificates mainly help employers screen out applicants who lack the basics, because a timed multiple-choice exam does not show you can clean a messy dataset and explain what it means. Spend the next month on one public project instead of a second certificate.",
+    "body_ar": "واحد بيوظّف في مجال الداتا من أكتر من 20 سنة بيقول إن الشهادات أساساً بتساعد الشركة تستبعد اللي مش عندهم الأساسيات، لأن امتحان اختياري بميعاد مش بيوري إنك تعرف تنظّف داتا مبعوجة وتشرح معناها. اصرف الشهر الجاي على مشروع واحد منشور بدل شهادة تانية.",
+    "source_name": "Brian Julius, LinkedIn - post on whether data analysts need certifications",
+    "source_url": "https://www.linkedin.com/posts/brianjuliusdc_career-certification-dataanalyst-activity-7370514147811282944-lSu4",
+    "source_credibility": "Brian Julius is a data analytics leader who says in the post that he has spent more than 20 years hiring for data roles, and he writes about how hiring decisions are actually made."
+  },
+  {
+    "group": "Progress & Certificates",
+    "title_en": "Hiring managers are not asking for your certificate",
+    "title_ar": "محدش بيسأل على شهادتك",
+    "body_en": "When Dataquest's writer went through 200 pages of interviews with data hiring managers, the words \"certificate\" and \"certification\" did not come up once, while SQL came up constantly. What they asked about was projects that show the skill in use.",
+    "body_ar": "لما كاتب في Dataquest راجع 200 صفحة مقابلات مع مسؤولي توظيف في الداتا، كلمة «شهادة» ماجتش ولا مرة، بينما SQL اتذكرت طول الوقت. اللي سألوا عنه كان مشاريع بتوري المهارة وهي شغالة.",
+    "source_name": "Charlie Custer, Dataquest - \"SQL Certification: 15 Recruiters Reveal If It's Worth the Effort\"",
+    "source_url": "https://www.dataquest.io/blog/sql-certification/",
+    "source_credibility": "Charlie Custer reports for Dataquest and based this piece on interviews with data science hiring managers and recruiters collected for Dataquest's career guide."
+  },
+  {
+    "group": "Progress & Certificates",
+    "title_en": "Pick a project you actually care about",
+    "title_ar": "اختار مشروع إنت فعلاً بتحبه",
+    "body_en": "DataCamp's head of content warns that Titanic, Iris and MNIST projects make a recruiter assume you are at the very start of the journey. A smaller project on data you gathered yourself, with a story you can tell, beats a bigger one assembled from a tutorial.",
+    "body_ar": "مسؤول المحتوى في DataCamp بيحذّر إن مشاريع Titanic وIris وMNIST بتخلي الـrecruiter يفترض إنك لسه في أول الطريق. مشروع أصغر على داتا إنت جمعتها بنفسك وعندك حكاية تتحكي عنها أحسن من مشروع أكبر متجمّع من توتوريال.",
+    "source_name": "Adel Nehme, DataCamp - \"How to build a great data science portfolio (with examples)\"",
+    "source_url": "https://www.datacamp.com/blog/how-to-build-a-great-data-science-portfolio-with-examples",
+    "source_credibility": "Adel Nehme is VP of Content at DataCamp and hosts DataCamp's DataFramed podcast, where he interviews data practitioners about how they were hired."
+  },
+  {
+    "group": "Progress & Certificates",
+    "title_en": "Make the repo readable in two minutes",
+    "title_ar": "خلي الريبو يتقرأ في دقيقتين",
+    "body_en": "Pin three to five repositories, and give each a README that says what it does, how to run it, and one example or result, because hiring managers will look for a couple of minutes at most. Descriptive file names and a short comment on the hard parts do more than a long report.",
+    "body_ar": "ثبّت تلات لخمس ريبوزيتوريز، وكل واحد فيه README بيقول بيعمل إيه، وإزاي يتشغّل، ومثال أو نتيجة، لأن الـhiring manager هيتفرج دقيقتين بالكتير. أسماء ملفات واضحة وكومنت قصير على الجزء الصعب بيعملوا أكتر من تقرير طويل.",
+    "source_name": "GitHub Docs - \"Using your GitHub profile to enhance your resume\"",
+    "source_url": "https://docs.github.com/en/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume",
+    "source_credibility": "GitHub's own documentation, written from how hiring managers read GitHub profiles when candidates link them on a resume."
+  },
+  {
+    "group": "Progress & Certificates",
+    "title_en": "Study in a way that makes it stick",
+    "title_ar": "ذاكر بطريقة تفضل في دماغك",
+    "body_en": "Rereading and highlighting feel productive and mostly are not: test yourself, spread the sessions over several days, and switch between problem types instead of drilling one kind. Work in 25-minute blocks with the phone off, and do the hardest thing first.",
+    "body_ar": "إعادة القراءة والتحديد تحت السطور بتحسسك إنك بتشتغل، وغالباً مش بتفيد: اختبر نفسك، وفرّق المذاكرة على كام يوم، وبدّل بين أنواع المسائل بدل ما تكرر نوع واحد. اشتغل 25 دقيقة والموبايل مقفول، وابدأ بأصعب حاجة.",
+    "source_name": "Barbara Oakley - \"10 Top Ideas to Help Your Learning and 10 Pitfalls\" (Learning How to Learn)",
+    "source_url": "https://barbaraoakley.com/wp-content/uploads/2018/02/10-Top-Ideas-to-Help-Your-Learning-and-10-Pitfalls-1.pdf",
+    "source_credibility": "Barbara Oakley is a professor of industrial and systems engineering at Oakland University and co-author, with neuroscientist Terrence Sejnowski, of \"Learning How to Learn\", the basis of one of the most-taken online courses."
+  }
+]

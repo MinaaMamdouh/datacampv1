@@ -1,0 +1,251 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-cairo: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    --font-plex-arabic: 'IBM Plex Sans Arabic', 'Cairo', 'Segoe UI', sans-serif;
+    --font-poppins: 'Poppins', 'Cairo', sans-serif;
+
+    /* Dark theme (default) */
+    --c-night: 7 14 31;
+    --c-panel: 13 27 42;
+    --c-panel-soft: 18 34 54;
+    --c-panel-hover: 22 41 63;
+    --c-line: 30 50 82;
+    --c-line-soft: 22 38 61;
+    --c-electric: 59 130 246;
+    --c-electric-dark: 37 99 235;
+    --c-electric-soft: 20 40 74;
+    --c-ember: 255 122 0;
+    --c-ember-soft: 58 36 16;
+    --c-ice: 230 238 245;
+    --c-ink: 233 239 250;
+    --c-ink-muted: 154 169 199;
+    --c-ink-dim: 108 124 155;
+    --page-glow-1: rgba(37, 99, 235, 0.28);
+    --page-glow-2: rgba(255, 122, 0, 0.12);
+    --page-glow-3: rgba(13, 27, 42, 0.9);
+    --scroll-track: #070e1f;
+    --scroll-thumb: #24406b;
+  }
+
+  /* Light theme: same structure, readable contrast on white. */
+  [data-theme='light'] {
+    color-scheme: light;
+    --c-night: 245 248 252;
+    --c-panel: 255 255 255;
+    --c-panel-soft: 241 245 251;
+    --c-panel-hover: 232 239 249;
+    --c-line: 208 219 233;
+    --c-line-soft: 226 234 243;
+    --c-electric: 37 99 235;
+    --c-electric-dark: 29 78 216;
+    --c-electric-soft: 228 237 253;
+    --c-ember: 190 84 6;
+    --c-ember-soft: 255 241 227;
+    --c-ice: 13 27 42;
+    --c-ink: 15 30 51;
+    --c-ink-muted: 71 86 110;
+    --c-ink-dim: 105 120 141;
+    --page-glow-1: rgba(37, 99, 235, 0.12);
+    --page-glow-2: rgba(255, 122, 0, 0.08);
+    --page-glow-3: rgba(255, 255, 255, 0.9);
+    --scroll-track: #eef3fa;
+    --scroll-thumb: #c2d1e4;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: rgb(var(--c-night));
+    background-image:
+      radial-gradient(900px 520px at 88% -8%, var(--page-glow-1), transparent 62%),
+      radial-gradient(760px 460px at 0% 104%, var(--page-glow-2), transparent 60%),
+      radial-gradient(600px 400px at 50% 40%, var(--page-glow-3), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(255, 122, 0, 0.35);
+    color: #fff;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 8px;
+    border: 2px solid var(--scroll-track);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-panel/70 shadow-card;
+  }
+
+  .card-pad {
+    @apply p-6 sm:p-7;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-night/70 px-3.5 py-2.5 text-sm text-ink transition placeholder:text-ink-dim focus:border-electric focus:outline-none focus:ring-4 focus:ring-electric/20;
+  }
+
+  select.input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA9C7' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.75rem center;
+    background-size: 1rem;
+    padding-left: 2.25rem;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-electric text-white shadow-lg shadow-electric/25 hover:bg-electric-dark;
+  }
+
+  .btn-ember {
+    @apply btn bg-ember text-[#1B0F00] shadow-lg shadow-ember/25 hover:bg-[#FF8C26];
+  }
+
+  .btn-ghost {
+    @apply btn border border-line bg-panel-soft text-ink hover:border-electric/60 hover:bg-panel-hover;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-panel-soft px-3 py-1 text-xs font-semibold text-ink-muted;
+  }
+
+  .glass {
+    background: linear-gradient(180deg, rgba(21, 40, 63, 0.9), rgba(13, 27, 42, 0.78));
+    border: 1px solid rgba(59, 130, 246, 0.18);
+    backdrop-filter: blur(14px);
+  }
+
+  /* Light theme: the glass cards and the headline gradient need their own
+     values, or the dark gradient leaves dark text on a dark card. */
+  /* The TechZone mark comes in two files; the theme picks which one is shown. */
+  .logo-for-light {
+    display: none;
+  }
+
+  [data-theme='light'] .logo-for-dark {
+    display: none;
+  }
+
+  [data-theme='light'] .logo-for-light {
+    display: block;
+  }
+
+  [data-theme='light'] .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 251, 0.9));
+    border-color: rgba(37, 99, 235, 0.18);
+  }
+
+  .text-gradient {
+    background: linear-gradient(96deg, #8fbcff 0%, #ffffff 42%, #ffc48a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  [data-theme='light'] .text-gradient {
+    background: linear-gradient(96deg, #1d4ed8 0%, #0f1e33 45%, #b45309 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+
+  .track-name {
+    font-family: var(--font-poppins), var(--font-cairo), sans-serif;
+    direction: ltr;
+    text-align: start;
+    unicode-bidi: isolate;
+  }
+}
+
+/* English view: Poppins carries the Latin text. */
+html[lang="en"] body,
+html[lang="en"] .font-display {
+  font-family: Poppins, Cairo, ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Zono is drawn for a dark surface. On the light theme he sits on a soft plate
+   so the white shell and the dark suit both still read. */
+.zono-plate { display: inline-flex; }
+[data-theme='light'] .zono-plate {
+  background: rgb(var(--c-panel-soft));
+  border: 1px solid rgb(var(--c-line-soft));
+  border-radius: 1rem;
+  padding: 0.5rem;
+}
+
+
+/* The sheen that crosses a tier card on the landing showcase. It is decoration
+   only, so it stops completely when the device asks for less motion. */
+.tier-glint {
+  position: absolute;
+  inset: -40% -70%;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.22) 47%,
+    rgba(255, 255, 255, 0.07) 55%,
+    transparent 66%
+  );
+  transform: translateX(-65%);
+  animation: tier-glint 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tier-glint {
+  0%,
+  58% {
+    transform: translateX(-70%);
+  }
+  88%,
+  100% {
+    transform: translateX(70%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tier-glint {
+    animation: none;
+    opacity: 0;
+  }
+}

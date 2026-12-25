@@ -1,0 +1,47 @@
+{
+  "name": "datacamp-cohort-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && node scripts/tips-audio-manifest.mjs && next build",
+    "start": "next start",
+    "setup": "prisma generate && prisma db push && npm run db:seed",
+    "db:push": "prisma db push",
+    "db:seed": "node prisma/seed.mjs",
+    "db:reset": "prisma db push --force-reset --skip-generate && npm run db:seed",
+    "studio": "prisma studio",
+    "db:pg:push": "node scripts/postgres-schema.mjs && prisma db push --schema prisma/schema.postgres.prisma --skip-generate",
+    "db:pg:seed": "node prisma/seed.mjs",
+    "tips:audio": "node scripts/tips-audio-manifest.mjs",
+    "certificates:backup": "node scripts/backup-certificates.mjs",
+    "schema:pg": "node scripts/postgres-schema.mjs",
+    "vercel-build": "node scripts/postgres-schema.mjs && prisma generate --schema prisma/schema.postgres.prisma && prisma db push --schema prisma/schema.postgres.prisma --skip-generate && node scripts/seed-tracks.mjs && node scripts/tips-audio-manifest.mjs && next build"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "@vercel/blob": "^2.9.0",
+    "bcryptjs": "2.4.3",
+    "next": "15.5.29",
+    "puppeteer-core": "^23.11.1",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "2.4.6",
+    "@types/node": "22.10.2",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "19.0.2",
+    "@types/react-dom": "19.0.2",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.4.49",
+    "prisma": "6.19.3",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.7.2"
+  }
+}
